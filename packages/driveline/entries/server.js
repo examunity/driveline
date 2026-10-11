@@ -53,6 +53,35 @@ function createHtml(loadableExtractor, data) {
   return html;
 }
 
+// Since React 19.2 pipe() ends the destination synchronously if the content is already
+// complete, which would drop the html after the root. So the response is only ended
+// after both React and the html after the root have been written.
+function createDestination(res) {
+  let pendingEnds = 2;
+
+  const end = () => {
+    pendingEnds -= 1;
+
+    if (pendingEnds === 0) {
+      res.end();
+    }
+  };
+
+  const destination = new Proxy(res, {
+    get(target, prop) {
+      if (prop === 'end') {
+        return end;
+      }
+
+      const value = Reflect.get(target, prop, target);
+
+      return typeof value === 'function' ? value.bind(target) : value;
+    },
+  });
+
+  return { destination, end };
+}
+
 export default (req, res) => {
   // define render, redirect and error function for hydrate function
   const render = (element, config) => {
@@ -90,34 +119,35 @@ export default (req, res) => {
 
     let hasShellError = false;
 
+    const writeDocument = (stream) => {
+      const { destination, end } = createDestination(res);
+
+      write({
+        onWrite(buffer) {
+          res.write(buffer);
+        },
+        onRoot() {
+          stream.pipe(destination);
+        },
+      });
+
+      end();
+    };
+
     const stream = ReactDOMServer.renderToPipeableStream(root, {
       onShellReady() {
         if (!config.stream) {
           return;
         }
 
-        write({
-          onWrite(buffer) {
-            res.write(buffer);
-          },
-          onRoot() {
-            stream.pipe(res);
-          },
-        });
+        writeDocument(stream);
       },
       onAllReady() {
         if (config.stream || hasShellError) {
           return;
         }
 
-        write({
-          onWrite(buffer) {
-            res.write(buffer);
-          },
-          onRoot() {
-            stream.pipe(res);
-          },
-        });
+        writeDocument(stream);
       },
       onShellError() {
         hasShellError = true;
