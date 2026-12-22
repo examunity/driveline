@@ -1,6 +1,6 @@
 {
   "name": "driveline",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Create server side rendered React apps",
   "author": "Markus Wetzel <markuswetzel@gmx.net>",
   "license": "MIT",
