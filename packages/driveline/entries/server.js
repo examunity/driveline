@@ -135,6 +135,11 @@ export default (req, res) => {
     };
 
     const stream = ReactDOMServer.renderToPipeableStream(root, {
+      // Without streaming, the whole page is complete when it is written. React
+      // would still write some Suspense boundaries as fallback plus hidden
+      // content that a script swaps in, so the html would show spinners
+      // without JavaScript. Infinity writes all of them inline.
+      progressiveChunkSize: config.stream ? undefined : Infinity,
       onShellReady() {
         if (!config.stream) {
           return;
