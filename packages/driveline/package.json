@@ -1,6 +1,6 @@
 {
   "name": "driveline",
-  "version": "1.0.13",
+  "version": "2.0.0",
   "description": "Create server side rendered React apps",
   "author": "Markus Wetzel <markuswetzel@gmx.net>",
   "license": "MIT",
@@ -38,8 +38,8 @@
     "cookie-parser": "^1.4.7",
     "cross-spawn": "^7.0.6",
     "css-loader": "^7.1.5",
-    "eslint": "^8.57.0",
-    "eslint-config-driveline": "^1.0.6",
+    "eslint": "^10.0.0",
+    "eslint-config-driveline": "^2.0.0",
     "express": "^5.3.0",
     "node-polyfill-webpack-plugin": "^4.1.0",
     "razzle-start-server-webpack-plugin": "^4.2.18",
@@ -63,6 +63,6 @@
     "react-refresh": ">=0.11.0"
   },
   "engines": {
-    "node": ">= 20.12"
+    "node": "^22.18.0 || >=24.11.0"
   }
 }

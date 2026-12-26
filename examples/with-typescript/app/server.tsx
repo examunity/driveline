@@ -1,18 +1,30 @@
 import React, { ReactNode } from 'react';
+import type { Request, Response } from 'express';
 import App from './App';
 
 const locale = 'en';
 const isCrawler = false;
 
+type DocumentWriter = (callbacks: {
+  onWrite: (buffer: string) => void;
+  onRoot: () => void;
+}) => void;
+
+type Html = {
+  (strings: TemplateStringsArray, ...values: unknown[]): DocumentWriter;
+  root: symbol;
+  scripts: symbol;
+};
+
 type DrivelineServer = {
-  req: any;
-  res: any;
+  req: Request;
+  res: Response;
   render: (
     element: ReactNode,
     options: {
       ssr: boolean;
       stream: boolean;
-      document(html: any): any;
+      document(html: Html): DocumentWriter;
     },
   ) => void;
 };

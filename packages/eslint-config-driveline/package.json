@@ -1,6 +1,6 @@
 {
   "name": "eslint-config-driveline",
-  "version": "1.0.7",
+  "version": "2.0.0",
   "description": "ESLint config used by Driveline",
   "author": "Markus Wetzel <markuswetzel@gmx.net>",
   "license": "MIT",
@@ -12,23 +12,22 @@
     "index.js"
   ],
   "dependencies": {
-    "@babel/core": "^7.29.7",
-    "@babel/eslint-parser": "^7.29.9",
-    "@typescript-eslint/eslint-plugin": "^8.71.1",
-    "@typescript-eslint/parser": "^8.71.1",
-    "babel-preset-driveline": "^1.0.0",
-    "eslint-config-airbnb": "^19.0.4",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-import-resolver-node": "^0.4.0",
-    "eslint-plugin-import": "^2.32.0",
+    "@babel/core": "^8.1.9",
+    "@babel/eslint-parser": "^8.1.8",
+    "@eslint/compat": "^2.1.1",
+    "@eslint/js": "^10.0.1",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint-plugin-import-x": "^4.20.4",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.1.1"
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1"
   },
   "peerDependencies": {
-    "eslint": "^8.0.0"
+    "eslint": "^10.0.0"
   },
   "engines": {
-    "node": "^18.18.0 || >=20.0.0"
+    "node": "^22.18.0 || >=24.11.0"
   }
 }

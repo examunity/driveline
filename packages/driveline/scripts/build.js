@@ -35,7 +35,6 @@ module.exports = function build(config) {
 
   compiler.run((err, stats) => {
     if (err) {
-      // eslint-disable-next-line no-console
       console.error(err);
       return;
     }
@@ -48,14 +47,12 @@ module.exports = function build(config) {
         path.join(clientCacheDir, 'webpack-stats.json'),
         JSON.stringify(json),
         (fileErr) => {
-          // eslint-disable-next-line no-console
           if (fileErr) console.log(fileErr);
         },
       );
     }
 
     // console log stats
-    // eslint-disable-next-line no-console
     console.log(
       stats.toString({
         colors: true,
@@ -63,7 +60,6 @@ module.exports = function build(config) {
     );
 
     compiler.close((closeErr) => {
-      // eslint-disable-next-line no-console
       if (closeErr) console.error(closeErr);
     });
   });

@@ -19,8 +19,7 @@ prog.version(pkg.version);
 
 const getConfig = (opts) => {
   const config = fs.existsSync(paths.appServerConfig)
-    ? // eslint-disable-next-line import/no-dynamic-require, global-require
-      require(paths.appServerConfig)
+    ? require(paths.appServerConfig)
     : {};
 
   const host = opts.host || config.host || 'localhost';

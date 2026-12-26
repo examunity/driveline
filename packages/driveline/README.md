@@ -43,9 +43,9 @@ Run `driveline start` after running `driveline build` to start the production se
 
 ## Project structure
 
-Each Driveline app has an app directory. The app directory must include the `client.js` and `server.js` entry files. `server.js` is the entry point on the server side, while `client.js` is the entry point on the client side. Furthermore all other app related files like React components should be placed in the app directory. In the public folder you can place assets that should be publicy available.
+Each Driveline app has an app directory. The app directory must include the `client.js` and `server.js` entry files. `server.js` is the entry point on the server side, while `client.js` is the entry point on the client side. Furthermore all other app related files like React components should be placed in the app directory. In the public folder you can place assets that should be publicy available. They are served as they are, without compression: use a proxy in front of the server (e.g. nginx) to compress them.
 
-In addition configuration files can be placed in the project root directory. The `babel.config.js` file is the only required file. It is recommended to use the Babel `driveline` preset. The ESLint `driveline` config can be used for any ESLint config files like `.eslintrc.js` or `eslint.config.js` (new format). Optionally a `server.config.js` file can be created to configure the app server.
+In addition configuration files can be placed in the project root directory. The `babel.config.js` file is the only required file. It is recommended to use the Babel `driveline` preset. To lint your app, use the ESLint [`driveline` config](https://github.com/examunity/driveline/tree/main/packages/eslint-config-driveline) in an `eslint.config.js` file. Optionally a `server.config.js` file can be created to configure the app server.
 
 Here is the full file structure of a Driveline app:
 
@@ -131,6 +131,7 @@ In most cases you do not need a `server.config.js`, but if you want to use an al
 | host    | string                             | The host of the server, defaults to `localhost`. |
 | port    | number                             | The port of the server, defaults to `3000`.      |
 | proxies | { path: string, target: string }[] | Array of proxies defined by path and target.     |
+| middleware | RequestHandler[] | Express middleware. It runs for every request except those for files in the public folder, which are served before it. |
 
 Example:
 

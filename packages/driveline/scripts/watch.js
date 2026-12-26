@@ -30,7 +30,6 @@ module.exports = function watch(config) {
     },
     (err) => {
       if (err) {
-        // eslint-disable-next-line no-console
         console.error(err);
       }
     },
@@ -62,10 +61,8 @@ module.exports = function watch(config) {
   // Watch client build
   app.listen(config.devServer.port, config.devServer.host, (err) => {
     if (err) {
-      // eslint-disable-next-line no-console
       console.error(err);
     } else {
-      // eslint-disable-next-line no-console
       console.info(
         `webpack dev server listening on port ${config.devServer.port}...\nwebpack building...`,
       );
@@ -76,7 +73,6 @@ module.exports = function watch(config) {
     builds.forEach((build) => {
       build.compiler.hooks.done.tap('driveline', () => {
         if (!build.done) {
-          // eslint-disable-next-line no-param-reassign
           build.done = true;
         }
 

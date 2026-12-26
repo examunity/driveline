@@ -19,15 +19,16 @@ module.exports = function start(config) {
   const app = new Express();
   const server = new http.Server(app);
 
+  // static directory middleware (before the config middleware, so that it does not run for static
+  // files; these are not compressed, a proxy in front of the server can do that)
+  app.use(Express.static(paths.appPublic));
+
   if (config.middleware) {
     app.use(config.middleware);
   }
 
   // compression middleware
   app.use(compression());
-
-  // static directory middleware
-  app.use(Express.static(paths.appPublic));
 
   // parse cookies
   app.use(cookieParser());
@@ -71,7 +72,6 @@ module.exports = function start(config) {
 
     const entry = path.join(outputPath, filename);
 
-    // eslint-disable-next-line global-require, import/no-unresolved, import/no-dynamic-require
     const createReactAppOnServer = require(entry).default;
 
     createReactAppOnServer(req, res);
@@ -80,10 +80,8 @@ module.exports = function start(config) {
   // start server
   server.listen(config.port, config.host, (err) => {
     if (err) {
-      // eslint-disable-next-line no-console
       console.error(err);
     } else {
-      // eslint-disable-next-line no-console
       console.info(
         `\n~~> App server running on port ${config.port}.\n    Open`,
         `\x1b[36mhttp://localhost:${config.port}\x1b[0m`,

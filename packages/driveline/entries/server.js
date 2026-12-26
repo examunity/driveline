@@ -168,14 +168,12 @@ export default (req, res) => {
         res.end();
       },
       onError(err) {
-        // eslint-disable-next-line no-console
         console.error(err);
       },
     });
   };
 
   // get hydrate function and hydrate
-  // eslint-disable-next-line global-require, import/no-unresolved, import/no-dynamic-require
   const hydrate = require('@@entry').default;
 
   hydrate({ render, req, res });
