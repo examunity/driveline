@@ -82,6 +82,10 @@ module.exports = (isDev, isClient) => {
         // Add react and react-dom aliases, so that it's always the same instance
         react: path.join(paths.appNodeModules, 'react'),
         'react-dom': path.join(paths.appNodeModules, 'react-dom'),
+        // @loadable/component has separate builds for import and require. Use one of them,
+        // so that lazy() and the ChunkExtractor of @loadable/server (which requires it)
+        // share the same context. Otherwise lazy chunks are not added to the page.
+        '@loadable/component$': require.resolve('@loadable/component'),
       },
       extensions: [
         '.json',

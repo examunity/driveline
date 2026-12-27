@@ -36,7 +36,13 @@ module.exports = function build(config) {
   compiler.run((err, stats) => {
     if (err) {
       console.error(err);
+      process.exitCode = 1;
       return;
+    }
+
+    // Exit with an error code on compile errors, so that e.g. CI builds fail.
+    if (stats.hasErrors()) {
+      process.exitCode = 1;
     }
 
     // save client stats to file

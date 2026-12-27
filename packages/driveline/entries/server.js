@@ -53,24 +53,43 @@ function createHtml(loadableExtractor, data) {
   return html;
 }
 
-// Since React 19.2 pipe() ends the destination synchronously if the content is already
-// complete, which would drop the html after the root. So the response is only ended
-// after both React and the html after the root have been written.
-function createDestination(res) {
-  let pendingEnds = 2;
+// The html after the root must follow the shell that React writes into the root. React
+// does not always write the shell in pipe(), e.g. not when the root is a Suspense boundary
+// that resolves right after the shell is ready (like lazy() on its first render). So the
+// html after the root is written after the first write of React (which writes the whole
+// shell at once), or before React ends the response, if that comes first (since React
+// 19.2 pipe() ends the response synchronously if the content is already complete).
+function createDestination(res, writeAfterRoot) {
+  let isAfterRootWritten = false;
+  let isAfterRootScheduled = false;
 
-  const end = () => {
-    pendingEnds -= 1;
-
-    if (pendingEnds === 0) {
-      res.end();
+  const flushAfterRoot = () => {
+    if (!isAfterRootWritten) {
+      isAfterRootWritten = true;
+      writeAfterRoot();
     }
   };
 
-  const destination = new Proxy(res, {
+  return new Proxy(res, {
     get(target, prop) {
+      if (prop === 'write') {
+        return (...args) => {
+          const result = target.write(...args);
+
+          if (!isAfterRootScheduled) {
+            isAfterRootScheduled = true;
+            setImmediate(flushAfterRoot);
+          }
+
+          return result;
+        };
+      }
+
       if (prop === 'end') {
-        return end;
+        return (...args) => {
+          flushAfterRoot();
+          return target.end(...args);
+        };
       }
 
       const value = Reflect.get(target, prop, target);
@@ -78,8 +97,6 @@ function createDestination(res) {
       return typeof value === 'function' ? value.bind(target) : value;
     },
   });
-
-  return { destination, end };
 }
 
 export default (req, res) => {
@@ -120,18 +137,23 @@ export default (req, res) => {
     let hasShellError = false;
 
     const writeDocument = (stream) => {
-      const { destination, end } = createDestination(res);
+      let isRootReached = false;
+      let afterRoot = '';
 
       write({
         onWrite(buffer) {
-          res.write(buffer);
+          if (isRootReached) {
+            afterRoot += buffer;
+          } else {
+            res.write(buffer);
+          }
         },
         onRoot() {
-          stream.pipe(destination);
+          isRootReached = true;
         },
       });
 
-      end();
+      stream.pipe(createDestination(res, () => res.write(afterRoot)));
     };
 
     const stream = ReactDOMServer.renderToPipeableStream(root, {
