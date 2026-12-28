@@ -9,8 +9,12 @@
     "url": "https://github.com/examunity/driveline/issues"
   },
   "files": [
+    "chunk-names.js",
     "index.js"
   ],
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
   "dependencies": {
     "@babel/core": "^7.29.7",
     "@babel/preset-env": "^7.29.7",

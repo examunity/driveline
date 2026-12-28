@@ -2,6 +2,8 @@ module.exports = (api, opts) => {
   const { typescript = true, flow = true, expo = false, root = './app' } = opts;
 
   const commonPlugins = [
+    // Must run before @loadable/babel-plugin
+    [require.resolve('./chunk-names'), { root }],
     [
       require.resolve('@loadable/babel-plugin'),
       {
