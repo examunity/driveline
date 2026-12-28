@@ -16,6 +16,7 @@ module.exports = () => {
     entry: paths.drivelineClientEntry,
     output: {
       path: paths.appAssets,
+      allowOutside: [path.join(paths.appCache, 'prod', 'client')],
       filename: '[name]-[chunkhash].js',
       chunkFilename: '[name]-[chunkhash].chunk.js',
       publicPath: '/dist/',

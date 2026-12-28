@@ -22,6 +22,7 @@ module.exports = (config) => {
     ],
     output: {
       path: paths.appAssets,
+      allowOutside: [path.join(paths.appCache, 'dev', 'client')],
       pathinfo: false,
       filename: '[name]-[chunkhash].js',
       chunkFilename: '[name]-[chunkhash].chunk.js',
