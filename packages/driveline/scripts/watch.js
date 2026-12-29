@@ -7,6 +7,7 @@ const fs = require('fs');
 const webpackConfigServer = require('../config/webpack-dev-server');
 const webpackConfigClient = require('../config/webpack-dev-client');
 const paths = require('../config/paths');
+const clearServerBundle = require('./clear-server-bundle');
 
 module.exports = function watch(config) {
   // Clear cache directory
@@ -21,6 +22,10 @@ module.exports = function watch(config) {
 
   const compilerServer = builds[0].compiler;
   const compilerClient = builds[1].compiler;
+
+  // Only unload the server bundle when there is a new one. Loading it again on every request is
+  // slow and uses a lot of memory.
+  compilerServer.hooks.done.tap('driveline', clearServerBundle);
 
   // Watch server build
   compilerServer.watch(

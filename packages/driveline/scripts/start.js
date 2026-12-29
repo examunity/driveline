@@ -41,17 +41,6 @@ module.exports = function start(config) {
       'server',
     );
 
-    if (process.env.NODE_ENV === 'development') {
-      // Clear webpack cache
-      // Note that using delete require.cache results in a memory leak, so this should only be used
-      // in development.
-      Object.keys(require.cache).forEach((key) => {
-        if (key.startsWith(outputPath)) {
-          delete require.cache[key];
-        }
-      });
-    }
-
     const hash =
       process.env.NODE_ENV !== 'development' && config.resolveProductionHash
         ? config.resolveProductionHash(req, res)

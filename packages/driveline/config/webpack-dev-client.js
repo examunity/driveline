@@ -24,6 +24,9 @@ module.exports = (config) => {
       path: paths.appAssets,
       allowOutside: [path.join(paths.appCache, 'dev', 'client')],
       pathinfo: false,
+      // Every rebuild emits files with new hashes. The dev server keeps them in memory, so remove
+      // the old ones.
+      clean: true,
       filename: '[name]-[chunkhash].js',
       chunkFilename: '[name]-[chunkhash].chunk.js',
       publicPath: `http://${host}:${port}/dist/`,
